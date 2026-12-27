@@ -100,9 +100,8 @@ p{margin:0 0 16px}
 }
 
 /* hero */
-header{padding-top:9vh}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);
-  gap:46px;align-items:center}
+header{padding-top:7vh}
+.hero-grid{max-width:780px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--muted);
   display:flex;align-items:center;gap:10px;margin:0 0 22px;text-transform:uppercase}
 .eyebrow .status-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;
@@ -129,45 +128,17 @@ h1 .lime-period{color:var(--lime)}
 .avail .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;
   border:1px solid var(--green);opacity:.5;animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:.6}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
-.intro{font-size:17.5px;max-width:560px}
+.intro{font-size:17.5px;max-width:680px}
 .intro strong{font-weight:700;color:var(--heading)}
 
-/* ocean sculpture: orb, horizon, fin, currents */
-.ocean-visual{position:relative;border:1px solid #173E5C;border-radius:18px;overflow:hidden;
-  aspect-ratio:4/4.6;min-height:380px;color:#A5E3F5;
-  background:radial-gradient(120% 90% at 50% 0%,#0B3552 0%,#061A2E 55%,#04121F 100%)}
-.current-lines{position:absolute;inset:-12% -18%;width:136%;height:124%;
-  stroke:#22D3EE;fill:none;stroke-width:1;opacity:.20;
-  animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-10px,-6px)}to{transform:translate(12px,10px)}}
-.ocean-orb{position:absolute;left:22%;top:15%;width:56%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#CFFAFE 0%,#22D3EE 38%,#0E7490 70%,#083344 100%);
-  box-shadow:inset -18px -22px 44px rgba(3,32,46,.55),0 18px 44px rgba(2,20,34,.5)}
-.ocean-horizon{position:absolute;left:0;right:0;top:63%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(165,243,252,.75),transparent)}
-.ocean-horizon::after{content:"";position:absolute;left:0;right:0;top:7px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(34,211,238,.35),transparent)}
-.shark-fin{position:absolute;left:52%;top:calc(63% - 58px);width:118px;height:62px}
-.visual-topline{position:absolute;top:18px;left:20px;right:20px;display:flex;
-  justify-content:space-between;align-items:center;font-family:var(--mono);
-  font-size:11px;letter-spacing:.18em;color:#A5E3F5}
-.visual-topline svg{width:34px;height:14px;stroke:#22D3EE;fill:none;stroke-width:2;stroke-linecap:round}
-.visual-coordinate{position:absolute;left:20px;bottom:58px;font-family:var(--mono);
-  font-size:11px;letter-spacing:.16em;line-height:1.9;color:#8FB3C7}
-.visual-bottom{position:absolute;left:20px;right:20px;bottom:18px;display:flex;
-  justify-content:space-between;align-items:center;gap:14px;font-family:var(--mono);
-  font-size:11px;letter-spacing:.16em;color:#A5E3F5}
-.visual-bottom .on{display:inline-flex;align-items:center;gap:8px}
-.visual-bottom .status-dot{width:7px;height:7px;border-radius:50%;background:#A3E635;flex:none}
-.visual-bottom .range{color:#8FB3C7}
-
 /* interests strip */
-.interests-strip{margin-top:56px;border-top:1px solid var(--border);
+.interests-strip{margin-top:42px;border-top:1px solid var(--border);
   border-bottom:1px solid var(--border);padding:15px 2px;display:flex;flex-wrap:wrap;
   align-items:center;gap:10px 20px;font-family:var(--mono);font-size:12px;
   letter-spacing:.15em;color:var(--muted)}
 .interests-strip svg{width:32px;height:13px;stroke:var(--accent);fill:none;
   stroke-width:2;stroke-linecap:round;flex:none}
+header+section{margin-top:64px}
 
 /* bio */
 .bio-grid{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:start}
@@ -406,15 +377,12 @@ footer .brand .lime-period{color:var(--lime)}
 
 @media(max-width:760px){
   .wrap{padding:0 22px}
-  header{padding-top:64px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  header{padding-top:56px}
   .hero-grid>*{min-width:0}
+  .interests-strip{margin-top:36px}
+  header+section{margin-top:56px}
   .hero-name-row{gap:16px}
   .mascot-hero{width:64px;height:64px}
-  .ocean-visual{aspect-ratio:auto;height:340px;min-height:0;width:100%}
-  .visual-bottom,.visual-coordinate,.visual-topline{letter-spacing:.1em;font-size:10.5px}
-  .visual-bottom{flex-wrap:wrap}
-  .shark-fin{top:calc(63% - 52px);width:104px}
   section{margin-top:72px}
   h2{font-size:32px}
   .bio-grid{grid-template-columns:1fr;gap:24px}
@@ -454,7 +422,7 @@ footer .brand .lime-period{color:var(--lime)}
 <nav class="rail" aria-label="Section index">
   <a href="#bio" data-spy="bio">Profile <span class="dot"></span></a>
   <a href="#currently" data-spy="currently">In rotation <span class="dot"></span></a>
-  <a href="#work" data-spy="work">Operations <span class="dot"></span></a>
+  <a href="#work" data-spy="work">Experience <span class="dot"></span></a>
   <a href="#projects" data-spy="projects">Builds <span class="dot"></span></a>
   <a href="#writing" data-spy="writing">Field notes <span class="dot"></span></a>
   <a href="#toolkit" data-spy="toolkit">Loadout <span class="dot"></span></a>
@@ -494,15 +462,6 @@ footer .brand .lime-period{color:var(--lime)}
         </div>
       </div>
       <p class="intro"><strong>Network defence by degree, Luau by obsession.</strong> I harden lab infrastructure at NTU, build cozy social worlds through an AI-agent pipeline, and keep a live retail operation online — team, inventory, EPOS, uptime.</p>
-    </div>
-    <div class="ocean-visual" aria-hidden="true">
-      <div class="ocean-orb"></div>
-      <svg class="current-lines" viewBox="0 0 600 600" fill="none"><path d="M -180 620 C 160 430, 60 190, 440 -30"/><path d="M -158 620 C 169 430, 72 190, 460 -30"/><path d="M -136 620 C 178 430, 84 190, 480 -30"/><path d="M -114 620 C 187 430, 96 190, 500 -30"/><path d="M -92 620 C 196 430, 108 190, 520 -30"/><path d="M -70 620 C 205 430, 120 190, 540 -30"/><path d="M -48 620 C 214 430, 132 190, 560 -30"/><path d="M -26 620 C 223 430, 144 190, 580 -30"/><path d="M -4 620 C 232 430, 156 190, 600 -30"/><path d="M 18 620 C 241 430, 168 190, 620 -30"/><path d="M 40 620 C 250 430, 180 190, 640 -30"/><path d="M 62 620 C 259 430, 192 190, 660 -30"/><path d="M 84 620 C 268 430, 204 190, 680 -30"/><path d="M 106 620 C 277 430, 216 190, 700 -30"/><path d="M 128 620 C 286 430, 228 190, 720 -30"/><path d="M 150 620 C 295 430, 240 190, 740 -30"/><path d="M 172 620 C 304 430, 252 190, 760 -30"/><path d="M 194 620 C 313 430, 264 190, 780 -30"/><circle cx="315" cy="310" r="70"/><circle cx="315" cy="310" r="94"/><circle cx="315" cy="310" r="118"/><circle cx="315" cy="310" r="142"/><circle cx="315" cy="310" r="166"/><circle cx="315" cy="310" r="190"/><circle cx="315" cy="310" r="214"/></svg>
-      <div class="ocean-horizon"></div>
-      <svg class="shark-fin" viewBox="0 0 120 64"><path d="M8 62 C26 34 48 10 96 2 C80 24 82 44 104 62 Z" fill="#020D17"/><path d="M2 62 Q16 56 30 62 T58 62 T86 62 T114 62" stroke="#67E8F9" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></svg>
-      <div class="visual-topline"><span>BENEATH THE SURFACE</span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8 Q8 2 14 8 T26 8 T38 8"/></svg></div>
-      <div class="visual-coordinate">DEPTH: UNLIMITED<br>DIRECTION: FORWARD</div>
-      <div class="visual-bottom"><span class="on"><span class="status-dot"></span>EXPLORATION MODE: ON</span><span class="range">001 — ∞</span></div>
     </div>
   </div>
   <div class="interests-strip" aria-label="Focus areas">
@@ -561,7 +520,7 @@ footer .brand .lime-period{color:var(--lime)}
 
 <section id="work" class="reveal">
   <p class="kicker"><span class="num">03</span> / On deck</p>
-  <h2>Operations</h2>
+  <h2>Experience</h2>
 
   <div class="job">
     <h3>Green Oranges Ltd</h3>
