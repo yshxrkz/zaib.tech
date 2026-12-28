@@ -30,7 +30,7 @@
   --lime:#65A30D; --border:#C7DEEA; --chip:#DCEEF6; --chip-ink:#075985;
   --link:#0369A1; --green:#4D7C0F; --panel:#FBFEFF; --input:#FFFFFF;
   --send-bg:#075985; --send-ink:#FFFFFF; --error:#B42318; --focus:#0369A1;
-  --badge-course:#5B7183; --badge-pre:#92400E;
+  --badge-pre:#92400E;
   --serif:"Newsreader",Georgia,serif; --sans:"Public Sans",-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
@@ -41,7 +41,7 @@ html[data-theme="dark"]{
   --lime:#A3E635; --border:#173E5C; --chip:#0D2E47; --chip-ink:#A5E3F5;
   --link:#67E8F9; --green:#A3E635; --panel:#071E33; --input:#061A2E;
   --send-bg:#22D3EE; --send-ink:#03202E; --error:#FF9D8A; --focus:#A3E635;
-  --badge-course:#94A9BA; --badge-pre:#F2C14E;
+  --badge-pre:#F2C14E;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -225,12 +225,15 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:36px;margin:0;c
   display:inline-flex;align-items:center;gap:6px}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .badge.building{color:var(--green)}
-.badge.coursework{color:var(--badge-course)}
 .badge.lab{color:var(--teal)}
 .badge.repo{color:var(--accent)}
 .badge.prelaunch{color:var(--badge-pre)}
 .badge.certified{color:var(--green)}
 .card.flagship{grid-column:1/-1}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .visual{flex:0 0 42%;aspect-ratio:auto;border-bottom:none;border-right:1px solid var(--border)}
+.card.wide .body{justify-content:center;padding:22px 24px 24px}
+.card.wide p{max-width:560px;flex:none}
 .bagsy-gallery{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
   gap:18px;align-items:start;padding:20px 20px 6px}
 .bagsy-gallery figure{margin:0;min-width:0}
@@ -401,6 +404,9 @@ footer .brand .lime-period{color:var(--lime)}
   .portrait{max-width:240px}
   .portrait-hint{text-align:left;max-width:240px}
   .projects{grid-template-columns:1fr}
+  .card.wide{flex-direction:column}
+  .card.wide .visual{flex:none;aspect-ratio:16/10;border-right:none;border-bottom:1px solid var(--border)}
+  .card.wide .body{padding:18px 20px 20px}
   .bagsy-gallery{grid-template-columns:minmax(0,1fr);padding:16px 16px 2px}
   .bagsy-gallery figure:first-child{max-width:440px;width:100%;margin-inline:auto}
   .yt-head{padding:18px 16px 0;gap:13px;flex-wrap:wrap}
@@ -577,7 +583,7 @@ footer .brand .lime-period{color:var(--lime)}
 <section id="projects" class="reveal">
   <p class="kicker"><span class="num">04</span> / From the deep end</p>
   <h2>Builds</h2>
-  <p class="builds-intro">Flagships first: a full Nottingham food app, built and tested, awaiting launch — and a folklore-horror YouTube channel that went live on 26 December. Public source lives on GitHub as <a href="https://github.com/yshxrkz" target="_blank" rel="noopener">@yshxrkz</a> — detection and credential tooling, lab targets and field notes in the index under the cards.</p>
+  <p class="builds-intro">Flagships first: a full Nottingham food app, built and tested, awaiting launch — and a folklore-horror YouTube channel that went live on 26 December. Public source lives on GitHub as <a href="https://github.com/yshxrkz" target="_blank" rel="noopener">@yshxrkz</a> — lab targets and field notes in the index under the cards.</p>
   <div class="projects">
 
     <article class="card flagship">
@@ -697,7 +703,7 @@ footer .brand .lime-period{color:var(--lime)}
       </div>
     </article>
 
-    <article class="card">
+    <article class="card wide">
       <div class="visual" role="img" aria-label="Blocky cozy world render: tiny houses, trees, black star">
         <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
           <rect width="400" height="250" fill="#0A2E4A"/>
@@ -734,149 +740,6 @@ footer .brand .lime-period{color:var(--lime)}
         <div class="title-row"><h3>Roblox — Cozy Social Worlds</h3><span class="badge building">BUILDING</span></div>
         <p>The flagship build. AI-assisted Luau systems for cozy, tiny social worlds: small maps, friend-group loops, data persistence and UI/state architecture designed so the fun lands inside the first minute — then session depth keeps players in orbit.</p>
         <div class="tags"><span class="tag">Luau</span><span class="tag">Studio MCP</span><span class="tag">Rojo</span><span class="tag">Claude Code</span><span class="tag">ProfileStore</span></div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="visual" role="img" aria-label="SSH auth log stream with a brute-force burst bracketed and a success-after-failures flagged critical">
-        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="250" fill="#04121F"/>
-          <text x="34" y="42" font-family="monospace" font-size="13" fill="#8FB3C7">auth.log → rules → JSON</text>
-          <g font-family="monospace" font-size="13">
-            <circle cx="44" cy="76" r="5" fill="#A3E635"/>
-            <text x="62" y="81" fill="#9DBFD2">sshd · accepted publickey</text>
-            <circle cx="44" cy="108" r="5" fill="#F2C14E"/>
-            <text x="62" y="113" fill="#E6F2F8">sshd · failed password</text>
-            <circle cx="44" cy="136" r="5" fill="#F2C14E"/>
-            <text x="62" y="141" fill="#E6F2F8">sshd · failed password</text>
-            <circle cx="44" cy="164" r="5" fill="#F2C14E"/>
-            <text x="62" y="169" fill="#E6F2F8">sshd · failed password ×12</text>
-            <circle cx="44" cy="200" r="5" fill="#FDA4AF"/>
-            <text x="62" y="205" fill="#FDA4AF">sshd · accepted — root, 03:12</text>
-          </g>
-          <path d="M330 96 v76 M330 96 h10 M330 172 h10" stroke="#F2C14E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <text x="348" y="130" font-family="monospace" font-size="12" fill="#F2C14E">burst</text>
-          <rect x="288" y="188" width="86" height="24" rx="12" fill="none" stroke="#FDA4AF" stroke-width="2"/>
-          <text x="331" y="204" text-anchor="middle" font-family="monospace" font-size="12" fill="#FDA4AF">CRITICAL</text>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="title-row"><h3><a href="https://github.com/yshxrkz/LogiLog" target="_blank" rel="noopener">LogiLog</a></h3><span class="badge repo">PUBLIC REPO</span></div>
-        <p>Detection engineering in miniature. A stdlib-only Python CLI that parses SSH <span style="font-family:var(--mono);font-size:14px">auth.log</span> and flags brute-force bursts, unusual-hours successful logins — escalating when it's root — and success-after-failures as CRITICAL. JSON out for SIEM and script piping; reads files, stdin or journalctl. Unit-tested.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SSH</span><span class="tag">Detection rules</span><span class="tag">SIEM-ready JSON</span></div>
-        <a class="source-link" href="https://github.com/yshxrkz/LogiLog" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>yshxrkz/LogiLog ↗</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="visual" role="img" aria-label="Password strength gauge scored out of 100 above a k-anonymity diagram: hash prefix sent, suffix stays local">
-        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="250" fill="#08263E"/>
-          <path d="M110 128 A96 96 0 0 1 290 128" fill="none" stroke="#173E5C" stroke-width="16" stroke-linecap="round"/>
-          <path d="M110 128 A96 96 0 0 1 262 62" fill="none" stroke="#A3E635" stroke-width="16" stroke-linecap="round"/>
-          <text x="200" y="122" text-anchor="middle" font-family="monospace" font-size="34" fill="#E6F2F8">0–100</text>
-          <text x="200" y="146" text-anchor="middle" font-family="monospace" font-size="12" fill="#8FB3C7">strength, explained</text>
-          <rect x="52" y="182" width="128" height="38" rx="8" fill="#0A2438" stroke="#22D3EE" stroke-width="2"/>
-          <text x="116" y="206" text-anchor="middle" font-family="monospace" font-size="13" fill="#A5E3F5">prefix → HIBP</text>
-          <rect x="220" y="182" width="128" height="38" rx="8" fill="#0A2438" stroke="#A3E635" stroke-width="2"/>
-          <text x="284" y="206" text-anchor="middle" font-family="monospace" font-size="13" fill="#D9F99D">suffix · stays</text>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="title-row"><h3><a href="https://github.com/yshxrkz/PassCheck" target="_blank" rel="noopener">PassCheck</a></h3><span class="badge repo">PUBLIC REPO</span></div>
-        <p>Credential hygiene, scored 0–100 with the weakness named and the fix attached. Optional Have I Been Pwned lookup over k-anonymity — only a hash prefix leaves the machine, never the password or its full hash. Refuses passwords as CLI arguments: shell history and <span style="font-family:var(--mono);font-size:14px">ps</span> are not a vault.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">k-anonymity</span><span class="tag">HIBP</span><span class="tag">Credential hygiene</span></div>
-        <a class="source-link" href="https://github.com/yshxrkz/PassCheck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>yshxrkz/PassCheck ↗</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="visual" role="img" aria-label="Terminal flagging an anomalous login beside a shield glyph">
-        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="250" fill="#04121F"/>
-          <rect x="34" y="30" width="332" height="190" rx="10" fill="#0A2438" stroke="#173E5C"/>
-          <circle cx="56" cy="52" r="6" fill="#0891B2"/><circle cx="76" cy="52" r="6" fill="#F2C14E"/><circle cx="96" cy="52" r="6" fill="#0F766E"/>
-          <g font-family="monospace" font-size="14">
-            <text x="54" y="92" fill="#8FB3C7">$ threat-scan --watch</text>
-            <text x="54" y="120" fill="#A3E635">✓ 1,204 events checked</text>
-            <text x="54" y="148" fill="#F2C14E">! unusual login pattern</text>
-            <text x="54" y="176" fill="#FDA4AF">✕ brute-force attempt blocked</text>
-            <text x="54" y="204" fill="#8FB3C7">report saved · alert sent</text>
-          </g>
-          <path d="M322 150 l26 10 v22 c0 20 -12 32 -26 40 c-14 -8 -26 -20 -26 -40 v-22 Z" fill="none" stroke="#22D3EE" stroke-width="3"/>
-          <path d="M310 184 l9 9 17 -18" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="title-row"><h3>Signal-Based Threat Detection</h3><span class="badge coursework">COURSEWORK</span></div>
-        <p>NTU group build: detection logic that watches event signals for anomalous behaviour and flags threats before they escalate into incidents. Designed as a team, argued as a team, shipped as a team.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Detection logic</span><span class="tag">Team build</span></div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="visual" role="img" aria-label="Topology diagram: router and switch feeding three hosts">
-        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="250" fill="#08263E"/>
-          <g stroke="#2A7CA5" stroke-width="2.5">
-            <line x1="200" y1="66" x2="200" y2="118"/>
-            <line x1="200" y1="140" x2="92" y2="182"/>
-            <line x1="200" y1="140" x2="200" y2="182"/>
-            <line x1="200" y1="140" x2="308" y2="182"/>
-          </g>
-          <circle cx="200" cy="52" r="26" fill="#0A2438" stroke="#0891B2" stroke-width="3"/>
-          <path d="M186 52 h28 M200 38 v28 M190 42 l-6 10 6 10 M210 42 l6 10 -6 10" stroke="#0891B2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <rect x="152" y="118" width="96" height="26" rx="6" fill="#0B2239"/>
-          <g fill="#A3E635"><circle cx="168" cy="131" r="4"/><circle cx="186" cy="131" r="4"/><circle cx="204" cy="131" r="4"/><circle cx="222" cy="131" r="4" fill="#F2C14E"/></g>
-          <g fill="#0A2438" stroke="#2A7CA5" stroke-width="2.5">
-            <rect x="62" y="182" width="60" height="40" rx="5"/>
-            <rect x="170" y="182" width="60" height="40" rx="5"/>
-            <rect x="278" y="182" width="60" height="40" rx="5"/>
-          </g>
-          <g stroke="#2A7CA5" stroke-width="2.5" stroke-linecap="round">
-            <line x1="92" y1="222" x2="92" y2="232"/><line x1="200" y1="222" x2="200" y2="232"/><line x1="308" y1="222" x2="308" y2="232"/>
-          </g>
-          <text x="200" y="24" text-anchor="middle" font-family="monospace" font-size="13" fill="#8FB3C7">ssh only · no telnet</text>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="title-row"><h3>Cisco Management-Plane Hardening</h3><span class="badge lab">LAB</span></div>
-        <p>Attack-surface reduction on IOS routers and switches: SSH-only management plane, RSA key authentication, login lockout on failed attempts, dual-stack IPv4/IPv6 addressing — all driven from PuTTY.</p>
-        <div class="tags"><span class="tag">Cisco IOS</span><span class="tag">SSH / RSA</span><span class="tag">Hardening</span></div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="visual" role="img" aria-label="Server rack with status LEDs beside a directory tree">
-        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="250" fill="#08263E"/>
-          <rect x="52" y="34" width="150" height="182" rx="10" fill="#0B2239"/>
-          <g>
-            <rect x="68" y="52" width="118" height="34" rx="5" fill="#173E5C"/>
-            <rect x="68" y="98" width="118" height="34" rx="5" fill="#173E5C"/>
-            <rect x="68" y="144" width="118" height="34" rx="5" fill="#173E5C"/>
-            <g fill="#A3E635"><circle cx="84" cy="69" r="5"/><circle cx="84" cy="115" r="5"/><circle cx="84" cy="161" r="5"/></g>
-            <g fill="#F2C14E"><circle cx="102" cy="69" r="5"/><circle cx="102" cy="161" r="5"/></g>
-            <g stroke="#8FB3C7" stroke-width="3" stroke-linecap="round">
-              <line x1="126" y1="69" x2="172" y2="69"/><line x1="126" y1="115" x2="172" y2="115"/><line x1="126" y1="161" x2="172" y2="161"/>
-            </g>
-          </g>
-          <g stroke="#2A7CA5" stroke-width="2.5" fill="none">
-            <path d="M262 60 v110 M262 84 h44 M262 122 h44 M262 160 h44"/>
-          </g>
-          <g font-family="monospace" font-size="14" fill="#0F3A56">
-            <text x="238" y="56">domain</text>
-            <text x="314" y="89">users</text>
-            <text x="314" y="127">groups</text>
-            <text x="314" y="165">policy</text>
-          </g>
-          <g fill="#0891B2"><circle cx="262" cy="52" r="6"/><circle cx="306" cy="84" r="5"/><circle cx="306" cy="122" r="5"/><circle cx="306" cy="160" r="5"/></g>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="title-row"><h3>Windows Server Identity Fabric</h3><span class="badge lab">LAB</span></div>
-        <p>A virtualised domain built from zero: Active Directory as the identity fabric, DNS and DHCP services, organisational units, Group Policy, least-privilege share permissions and quotas — Linux users, sudo and chmod on the flank.</p>
-        <div class="tags"><span class="tag">Active Directory</span><span class="tag">GPO</span><span class="tag">DNS / DHCP</span><span class="tag">Linux</span></div>
       </div>
     </article>
 
@@ -953,12 +816,6 @@ footer .brand .lime-period{color:var(--lime)}
     <p class="meta">Playbook / spec · December 2026</p>
     <p>An agent-ready spec for AI-assisted Roblox development: 21 sections, a 173-point checklist covering the stack, design benchmarks worth stealing, and launch gates — so a tiny game actually ships instead of stalling in Studio.</p>
     <div class="tags"><span class="tag">Roblox</span><span class="tag">Luau</span><span class="tag">AI-agent workflow</span></div>
-  </article>
-  <article class="post">
-    <h3>TalkTalk, Dissected: an ISMS Case Study</h3>
-    <p class="meta">Governance case study · NTU coursework</p>
-    <p>The TalkTalk breach run through ISO 27001 and ISMS principles: risk assessment, the controls that would have changed the outcome, and exactly where GDPR bites.</p>
-    <div class="tags"><span class="tag">ISMS</span><span class="tag">ISO 27001</span><span class="tag">GDPR</span></div>
   </article>
 </section>
 
