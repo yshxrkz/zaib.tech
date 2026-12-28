@@ -428,9 +428,196 @@ footer .brand .lime-period{color:var(--lime)}
   .field{flex:1 1 100%}
   #themeToggle{top:14px;right:14px}
 }
+
+/* ---- polish pass: depth, rhythm, motion ---- */
+:root{
+  --radius:18px;
+  --shadow:0 18px 44px -22px rgba(3,32,46,.35);
+  --shadow-hover:0 28px 56px -24px rgba(3,32,46,.45);
+  --hairline:color-mix(in srgb,var(--border) 72%,transparent);
+  --ease:cubic-bezier(.22,.8,.28,1);
+}
+html[data-theme="dark"]{
+  --shadow:0 22px 50px -24px rgba(0,0,0,.75);
+  --shadow-hover:0 32px 64px -26px rgba(0,0,0,.85);
+}
+body{
+  background:
+    radial-gradient(900px 420px at 82% -80px,color-mix(in srgb,var(--accent) 13%,transparent),transparent 65%),
+    radial-gradient(700px 380px at 8% 240px,color-mix(in srgb,var(--teal) 9%,transparent),transparent 65%),
+    linear-gradient(180deg,var(--bg2) 0,var(--bg) 620px);
+  background-color:var(--bg);
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--lime);color:#10240A}
+html{scrollbar-color:var(--border) var(--bg)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* depth gauge: how far down you've dived */
+#depthProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;
+  background:linear-gradient(90deg,var(--teal),var(--accent) 55%,var(--lime));
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+.wrap{max-width:940px}
+section{margin-top:86px;scroll-margin-top:56px}
+.kicker{letter-spacing:.2em;margin-bottom:12px}
+.kicker::before{width:38px}
+h2{font-size:clamp(34px,4.6vw,43px);margin-bottom:30px;letter-spacing:-.02em}
+h3{letter-spacing:-.01em}
+p{text-wrap:pretty}
+.meta{letter-spacing:.01em}
+
+/* hero */
+header{padding-top:9vh;animation:rise .85s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mascot-hero{animation:floaty 5.5s ease-in-out infinite;
+  filter:drop-shadow(0 10px 18px rgba(3,32,46,.35))}
+.eyebrow{letter-spacing:.2em}
+.intro{font-size:18px;line-height:1.72}
+.socials a{transition:color .25s,background .25s,transform .25s var(--ease)}
+.socials a:hover{transform:translateY(-2px)}
+.interests-strip{margin-top:48px;padding:16px 2px;gap:10px 22px;
+  border-color:var(--hairline);font-size:11.5px;letter-spacing:.18em}
+.interests-strip svg{opacity:.65}
+
+/* rail + toggle: frosted, quiet */
+.rail{gap:2px;padding:10px 12px;border:1px solid var(--hairline);border-radius:99px;
+  background:color-mix(in srgb,var(--panel) 72%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.rail a{padding:4px 2px}
+#themeToggle{box-shadow:var(--shadow);
+  background:color-mix(in srgb,var(--panel) 82%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* scroll reveal (JS-gated so no-JS still shows everything) */
+.js .reveal{opacity:0;transform:translateY(20px);
+  transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* profile + rotation + experience */
+.bio-grid{gap:42px}
+.portrait{border-radius:var(--radius);box-shadow:var(--shadow);
+  transition:border-color .3s,transform .35s var(--ease),box-shadow .35s var(--ease)}
+.portrait:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.portrait-hint{font-size:11.5px;opacity:.8}
+.currently li{padding-top:9px;padding-bottom:9px;border-bottom:1px solid var(--hairline);
+  transition:padding-left .3s var(--ease)}
+.currently li:last-child{border-bottom:none}
+@media(hover:hover){.currently li:hover{padding-left:36px}}
+.job{margin-bottom:34px;padding-bottom:30px;border-bottom:1px solid var(--hairline)}
+.job:last-of-type{border-bottom:none}
+.earlier{border-top:none;padding-top:2px}
+
+/* demo */
+.demo{border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 30px;margin-top:44px}
+.binary{border:1px solid var(--hairline)}
+
+/* builds: flagship cards */
+.builds-intro{margin-bottom:32px;line-height:1.7}
+.projects{gap:26px}
+.card{border-radius:var(--radius);box-shadow:var(--shadow);
+  transition:border-color .3s,transform .4s var(--ease),box-shadow .4s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);
+  border-color:color-mix(in srgb,var(--accent) 65%,var(--border))}
+.card.flagship{box-shadow:var(--shadow-hover)}
+.card.yt{box-shadow:0 30px 64px -28px rgba(0,0,0,.9)}
+.card.yt:hover{border-color:#B91C1C}
+.card.wide{background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--bg2) 70%,var(--panel)))}
+.card.wide .visual{overflow:hidden}
+.card.wide .visual svg{transition:transform .8s var(--ease)}
+@media(hover:hover){.card.wide:hover .visual svg{transform:scale(1.045)}}
+.bagsy-gallery figure a{border-radius:14px}
+.bagsy-gallery img{transition:transform .7s var(--ease)}
+@media(hover:hover){.bagsy-gallery figure a:hover img{transform:scale(1.025)}}
+.yt-thumb img{transition:transform .7s var(--ease)}
+@media(hover:hover){.yt-thumb:hover img{transform:scale(1.045)}}
+.flag-stats{border-top:1px dashed var(--hairline);padding-top:16px;margin-top:20px}
+.card .body{padding:20px 22px 22px}
+.card.flagship .body{padding:24px 26px 26px}
+.badge{padding:4px 10px;border:1px solid var(--hairline);border-radius:99px;
+  background:color-mix(in srgb,var(--chip) 55%,transparent)}
+.card.yt .badge{background:rgba(255,49,49,.08);border-color:rgba(255,107,107,.35)}
+
+/* tags + mini-redirect pills (certificates & playbook share this) */
+.tags{gap:8px}
+.tag{border:1px solid var(--hairline);border-radius:99px;padding:4px 11px;
+  transition:color .25s,border-color .25s,transform .25s var(--ease),background .25s}
+a.tag:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-1px)}
+.card.yt .tag{border-color:#26303F}
+.source-link{margin-top:20px;padding:8px 14px;border:1px solid var(--border);
+  border-radius:99px;background:color-mix(in srgb,var(--chip) 62%,transparent);
+  min-height:38px;transition:color .25s,border-color .25s,background .25s,
+  transform .25s var(--ease),box-shadow .25s var(--ease)}
+.source-link:hover{text-decoration:none;color:var(--accent);border-color:var(--accent);
+  transform:translateY(-1px);box-shadow:var(--shadow)}
+.card.yt .source-link{background:rgba(255,49,49,.07);border-color:rgba(255,107,107,.4)}
+.card.yt .source-link:hover{color:#FFB3B3;border-color:#FF3131}
+
+/* repo index */
+.repo-index{margin-top:52px}
+.repo-list li{padding:18px 10px;border-bottom-color:var(--hairline);border-radius:10px;
+  transition:background .3s}
+@media(hover:hover){.repo-list li:hover{background:color-mix(in srgb,var(--panel) 75%,transparent)}}
+
+/* field notes: clean, scannable certificate list */
+.post{margin-bottom:0;padding:30px 4px;border-top:1px solid var(--hairline);
+  transition:padding-left .35s var(--ease)}
+.post:last-child{border-bottom:1px solid var(--hairline)}
+@media(hover:hover){.post:hover{padding-left:12px}}
+.post h3{font-size:26px;line-height:1.22}
+.post .meta{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;
+  color:var(--faint);margin:7px 0 10px}
+.post p{line-height:1.7}
+.post .tags{margin-top:14px}
+.post-badge{filter:drop-shadow(0 10px 20px rgba(3,32,46,.35))}
+
+/* loadout + contact */
+.toolkit{gap:22px 34px}
+.toolkit .cat{font-size:20px}
+.email-row{gap:10px}
+.copy-btn{transition:color .25s,border-color .25s,transform .25s var(--ease),background .25s}
+.copy-btn:hover{transform:translateY(-1px)}
+form input,form textarea{border-radius:12px}
+.send{border-radius:99px;padding:12px 38px;box-shadow:var(--shadow);
+  transition:filter .25s,transform .25s var(--ease),box-shadow .25s var(--ease)}
+.send:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover)}
+footer{margin-top:96px;border-top-color:var(--hairline)}
+
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  header{padding-top:52px}
+  section{margin-top:66px}
+  h2{font-size:32px;margin-bottom:24px}
+  .intro{font-size:17px}
+  .interests-strip{margin-top:38px;gap:8px 14px;font-size:10.5px;letter-spacing:.14em}
+  .bio-grid{gap:26px}
+  .projects{gap:20px}
+  .card,.demo,.portrait{border-radius:16px}
+  .card .body,.card.flagship .body{padding:18px 18px 20px}
+  .demo{padding:20px 18px}
+  .post{padding:24px 2px}
+  .post h3{font-size:23px}
+  .source-link{min-height:42px;padding:9px 15px}
+  .job{padding-bottom:24px;margin-bottom:28px}
+  .toolkit{gap:8px}
+  footer{margin-top:72px}
+}
+@media(hover:none){
+  .card:hover,.portrait:hover,.source-link:hover,.copy-btn:hover,.send:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none}
+  .mascot-hero,header{animation:none}
+  #depthProgress{display:none}
+}
 </style>
 </head>
 <body>
+<div id="depthProgress" aria-hidden="true"></div>
 
 <button id="themeToggle" type="button" aria-label="Switch to surface mode" title="Surface mode">
   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z"/></svg>
@@ -812,10 +999,11 @@ footer .brand .lime-period{color:var(--lime)}
     <a class="source-link" href="https://s3-ap-northeast-1.amazonaws.com/cert.gacco.org/course-v1%3Agacco%2Bga149%2B2026_06/yshxrkz_293bd.pdf" target="_blank" rel="noopener">View certificate (PDF) ↗</a>
   </article>
   <article class="post">
-    <h3>Roblox Build Playbook — Mega Guide</h3>
-    <p class="meta">Playbook / spec · December 2026</p>
-    <p>An agent-ready spec for AI-assisted Roblox development: 21 sections, a 173-point checklist covering the stack, design benchmarks worth stealing, and launch gates — so a tiny game actually ships instead of stalling in Studio.</p>
+    <h3><a href="https://zaib.tech/roblox-playbook/" target="_blank" rel="noopener">Roblox Build Playbook — Mega Guide</a></h3>
+    <p class="meta">Interactive 3D book / playbook · December 2026</p>
+    <p>An agent-ready spec for AI-assisted Roblox development, now live as an interactive 3D book anyone can flip through: 43 pages, 21 sections and 173 tickable checklist points covering the stack, design benchmarks worth stealing, and launch gates — so a tiny game actually ships instead of stalling in Studio.</p>
     <div class="tags"><span class="tag">Roblox</span><span class="tag">Luau</span><span class="tag">AI-agent workflow</span></div>
+    <a class="source-link" href="https://zaib.tech/roblox-playbook/" target="_blank" rel="noopener">Open the playbook (3D book) ↗</a>
   </article>
 </section>
 
@@ -878,6 +1066,21 @@ footer .brand .lime-period{color:var(--lime)}
 (function(){
   "use strict";
   var root=document.documentElement;
+  root.classList.add("js");
+
+  /* depth gauge */
+  var depth=document.getElementById("depthProgress"),depthTick=false;
+  function paintDepth(){
+    var max=root.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    depth.style.transform="scaleX("+p+")";
+    depthTick=false;
+  }
+  window.addEventListener("scroll",function(){
+    if(!depthTick){depthTick=true;requestAnimationFrame(paintDepth);}
+  },{passive:true});
+  window.addEventListener("resize",paintDepth,{passive:true});
+  paintDepth();
 
   /* theme: follow system, toggle in-session */
   var toggle=document.getElementById("themeToggle");
